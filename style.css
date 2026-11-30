@@ -549,6 +549,6 @@ h1 {
 
 @media (prefers-reduced-motion:reduce) {
   * {
-    transition: none !important
+    transition: none
   }
 }
