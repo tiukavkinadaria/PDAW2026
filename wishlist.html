@@ -1,43 +1,40 @@
-<DOCTYPE! html>
- <html lang="en">
-    <head>  
-        <style>
-@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
-</style>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-          <!-- боковая ПАНЕЛЬ  -->
-  <header class="site-header">
-       <div>
-    <nav class="nav-menu">   
-         <ul id="nav-menu">
-               <a href="index.html">
-           <img src="imgs/imglogo.svg" width=150 alt="MyLib" id="logo">
-               </a>    
-     <li><a href="index.html">Collection</a></li>
-      <li class="active"><a href="wislist.html">Wishlist</a></li>
-      <li><a href="#">Add item</a></li>
-      <li><a href="#">Fav</a></li>
-         </ul>    
-    </nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist | MyLib (^-^)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="obertka">
+    <header class="site-header">
+      <nav class="nav-menu" aria-label="Main">
+        <a href="index.html" class="logo-link"><img src="imgs/imglogo.svg" alt="MyLib" class="logo"></a>
+        <ul>
+          <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6M10 20V9M16 20V4M20 20H3"/></svg> Collection</a></li>
+          <li class="active"><a href="wishlist.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg> Wishlist</a></li>
+          <li class="add"><a href="add.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</a></li>
+          <li><a href="fav.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg> Fav</a></li>
+        </ul>
+        <p class="nav-tip">Tip: tap the heart on any item to pin it to Fav.</p>
+      </nav>
+    </header>
+    <main>
+      <div class="page-head">
+        <div><h1>Wishlist</h1><p class="lead">Things you want next. Move them to your collection when they arrive.</p></div>
+        <div class="chips"><button type="button" class="chip on">All</button><button type="button" class="chip">Must have</button><button type="button" class="chip">Someday</button></div>
       </div>
-  </header>
+      <div class="wish-grid">
+        <a href="add.html" class="add-card"><span>+</span>Add a wish</a>
+      </div>
+    </main>
+  </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <footer class="footer-container">
+    <div class="footer">
+      <p>© 2026 MyLib. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
- </html>  
+</html>
