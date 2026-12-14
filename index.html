@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Collection | MyLib (^-^)</title>
@@ -14,18 +15,15 @@
       <nav class="nav-menu" aria-label="Main">
         <a href="index.html" class="logo-link"><img src="imgs/imglogo.svg" alt="MyLib" class="logo"></a>
         <ul>
-          <li class="active"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 20V6M10 20V9M16 20V4M20 20H3" />
-              </svg> Collection</a></li>
-          <li><a href="wishlist.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 3h12v18l-6-4-6 4z" />
-              </svg> Wishlist</a></li>
-          <li class="add"><a href="add.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg> Add item</a></li>
-          <li><a href="fav.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" />
-              </svg> Fav</a></li>
+          <li class="active"><a href="index.html" aria-current="page"><span class="material-symbols-outlined">
+                shelves</span>Collection</a></li>
+
+          <li><a href="wishlist.html"><span class="material-symbols-outlined">star_shine</span>Wishlist</a></li>
+
+          <li class="add"><a href="add.html"><span class="material-symbols-outlined">
+                add
+              </span>Add item</a></li>
+          <li><a href="fav.html"><span class="material-symbols-outlined">favorite</span>Fav</a></li>
         </ul>
         <p class="nav-tip">Tip: tap the heart on any item to pin it to Fav.</p>
       </nav>
@@ -34,16 +32,16 @@
       <div class="page-head">
         <div>
           <h1>Collection</h1>
-          <p class="lead">Nothing here yet.</p>
+          <p class="lead" id="empty-text">Nothing here yet.</p>
         </div>
-        <input class="search" type="search" placeholder="Search your collection" aria-label="Search">
       </div>
       <div class="stats">
-        <div class="stat"><b>0</b>In collection</div>
-        <div class="stat"><b>0</b>In wishlist</div>
-        <div class="stat"><b>0</b>Favorites</div>
+        <div class="stat"><b id="collection-count">0</b>In collection</div>
+        <div class="stat"><b id="wishlist-count">0</b>In wishlist</div>
+        <div class="stat"><b id="favorites-count">0</b>Favorites</div>
       </div>
-      <section class="empty">
+      <div id="books-container"></div>
+      <section class="empty" id="empty-state">
         <h1>Your collection will be here</h1>
         <p>Click on <strong>"Add Item"</strong> in the menu</p>
         <div class="shelf">
@@ -65,6 +63,7 @@
       <p>© 2026 MyLib. All rights reserved.</p>
     </div>
   </footer>
+  <script src="js/script.js"></script>
 </body>
 
 </html>
