@@ -3,9 +3,35 @@ const form = document.querySelector(".form-card");
 if (form) {
     let selectedList = "collection";
     let selectedRating = 0;
+    const editParam = new URLSearchParams(window.location.search).get("edit");
+    const editingIndex = editParam !== null ? Number(editParam) : null;
+    let editingBook = null;
+
+    if (editingIndex !== null && Number.isInteger(editingIndex)) {
+        const books = JSON.parse(localStorage.getItem("books")) || [];
+        editingBook = books[editingIndex];
+
+        if (editingBook) {
+            selectedList = editingBook.list || "collection";
+            selectedRating = Number(editingBook.rating) || 0;
+            document.getElementById("title").value = editingBook.title || "";
+            document.getElementById("creator").value = editingBook.creator || "";
+            document.getElementById("notes").value = editingBook.notes || "";
+
+            const formTitle = document.getElementById("form-title");
+            const formLead = document.getElementById("form-lead");
+            const submitButton = form.querySelector('button[type="submit"]');
+            if (formTitle) formTitle.textContent = "Edit item";
+            if (formLead) formLead.textContent = "Update the details for this item.";
+            if (submitButton) submitButton.textContent = "Save changes";
+        }
+    }
 
     const addToButtons = document.querySelectorAll("#add-to-chips .chip");
     addToButtons.forEach(function (button) {
+        const isSelected = button.dataset.list === selectedList;
+        button.classList.toggle("on", isSelected);
+        button.setAttribute("aria-pressed", isSelected ? "true" : "false");
         button.addEventListener("click", function () {
             addToButtons.forEach(function (item) {
                 item.classList.remove("on");
@@ -19,6 +45,7 @@ if (form) {
 
     const ratingButtons = document.querySelectorAll("#rating-stars button");
     ratingButtons.forEach(function (button) {
+        button.classList.toggle("off", Number(button.dataset.rating) > selectedRating);
         button.addEventListener("click", function () {
             selectedRating = Number(button.dataset.rating);
             ratingButtons.forEach(function (item) {
@@ -45,12 +72,16 @@ if (form) {
             notes: notes,
             list: selectedList,
             rating: selectedRating,
-            favorite: false
+            favorite: editingBook ? editingBook.favorite : false
         };
 
         let books = JSON.parse(localStorage.getItem("books")) || [];
 
-        books.push(book);
+        if (editingBook && editingIndex !== null) {
+            books[editingIndex] = book;
+        } else {
+            books.push(book);
+        }
 
         localStorage.setItem("books", JSON.stringify(books));
 
@@ -124,13 +155,16 @@ if (booksContainer) {
             <p class="rating" aria-label="${book.rating || 0} out of 5 stars">${book.rating ? "★".repeat(book.rating) : ""}</p>
 
             <div class="card-actions">
-
+                <button class="edit-btn" type="button">Edit</button>
                 <button class="fav-btn">
                     <img src="${book.favorite ? 'imgs/cat-heart.svg' : 'imgs/cat-outline.svg'}" alt="Favorite">
                 </button>
-
             </div>
         `;
+
+        card.querySelector(".edit-btn").addEventListener("click", function () {
+            window.location.href = `add.html?edit=${index}`;
+        });
 
         const deleteBtn = card.querySelector(".delete-btn");
 
@@ -204,9 +238,14 @@ if (wishlistContainer) {
             <p class="author">${book.creator}</p>
             <p class="rating" aria-label="${book.rating || 0} out of 5 stars">${book.rating ? "★".repeat(book.rating) : ""}</p>
             <div class="card-actions">
+                <button class="edit-btn" type="button">Edit</button>
                 <button class="wishlist-to-collection" type="button">Add to collection</button>
             </div>
         `;
+
+        card.querySelector(".edit-btn").addEventListener("click", function () {
+            window.location.href = `add.html?edit=${originalIndex}`;
+        });
 
         card.querySelector(".delete-btn").addEventListener("click", function () {
             const allBooks = JSON.parse(localStorage.getItem("books")) || [];
@@ -278,11 +317,16 @@ if (favContainer) {
             <p class="author">${book.creator}</p>
 
             <div class="card-actions">
+                <button class="edit-btn" type="button">Edit</button>
                 <button class="fav-btn" type="button" aria-label="Remove from favorites">
                     <img src="imgs/cat-heart.svg" alt="">
                 </button>
             </div>
         `;
+
+        card.querySelector(".edit-btn").addEventListener("click", function () {
+            window.location.href = `add.html?edit=${originalIndex}`;
+        });
 
         const removeFromFavorites = function () {
             const allBooks = JSON.parse(localStorage.getItem("books")) || [];

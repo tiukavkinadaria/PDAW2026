@@ -375,8 +375,24 @@ main {
 
 .card-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   margin-top: 15px;
+}
+
+.edit-btn {
+  padding: 10px 16px;
+  border: 2px solid var(--forest);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--forest);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: var(--mint);
 }
 
 .fav-btn {
